@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    {% if keywords %}<meta name="keywords" content="{{ keywords }}">{% endif %}
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://islam-love.ru{{ canonical }}">
+    <link rel="icon" href="/favicon.ico">
+
+    <meta property="og:title" content="{{ og_title|default(title) }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="https://islam-love.ru/assets/og.jpg">
+    <meta property="og:url" content="https://islam-love.ru{{ canonical }}">
+    <meta property="og:type" content="{{ og_type|default('article') }}">
+    <meta property="og:site_name" content="islam-love.ru — про ислам и мусульманство">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="/assets/styles.css" rel="stylesheet" type="text/css">
+
+    {# Schema.org: WebSite on home, BreadcrumbList + Article/CollectionPage elsewhere #}
+    {% if page_key == 'home' %}
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebSite", "name": "islam-love.ru", "url": "https://islam-love.ru/", "inLanguage": "ru-RU"}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Organization", "name": "islam-love.ru", "url": "https://islam-love.ru/", "description": "Просветительский портал об исламе и мусульманской практике."}
+    </script>
+    {% else %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://islam-love.ru/"}
+        {% if section_url and section_url != '/' %}
+        ,{"@type": "ListItem", "position": 2, "name": {{ section_name | tojson }}, "item": "https://islam-love.ru{{ section_url }}"}
+        ,{"@type": "ListItem", "position": 3, "name": {{ (h1 or title) | tojson }}, "item": "https://islam-love.ru{{ canonical }}"}
+        {% else %}
+        ,{"@type": "ListItem", "position": 2, "name": {{ (h1 or title) | tojson }}, "item": "https://islam-love.ru{{ canonical }}"}
+        {% endif %}
+      ]
+    }
+    </script>
+    {% if page_key == 'listing' %}
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CollectionPage", "name": {{ (h1 or title) | tojson }}, "description": {{ description | tojson }}, "url": "https://islam-love.ru{{ canonical }}", "inLanguage": "ru-RU"}
+    </script>
+    {% elif page_key == 'article' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ (h1 or title) | tojson }},
+      "description": {{ description | tojson }},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://islam-love.ru{{ canonical }}"},
+      {% if author %}
+      "author": {"@type": "Person", "name": {{ author.name | tojson }}, "jobTitle": {{ author.role | tojson }}, "url": "https://islam-love.ru/ob-avtore/"},
+      {% endif %}
+      "publisher": {"@type": "Organization", "name": "islam-love.ru", "url": "https://islam-love.ru/"},
+      "inLanguage": "ru-RU"
+    }
+    </script>
+    {% endif %}
+    {% endif %}
+
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="KCBlGxl5hypTzr3ubk6d3g" async></script>
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+<div class="mj-ribbon">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+<header class="mj-hdr">
+    <div class="mj-wrap mj-hdr-row">
+        <a class="mj-brand" href="/">
+            <span class="mj-brand-mark">ﷺ</span>
+            <span>
+                <div class="mj-brand-name">islam-love.ru</div>
+                <div class="mj-brand-tag">про ислам и мусульманство</div>
+            </span>
+        </a>
+        <nav class="mj-nav" aria-label="Главное меню">
+            <ul>
+                <li{% if active == 'islam-iman-ikhsan' %} class="mj-nav-current"{% endif %}><a href="/islam-iman-ikhsan/">Вероучение</a></li>
+                <li{% if active == 'namaz' %} class="mj-nav-current"{% endif %}><a href="/namaz/">Намаз</a></li>
+                <li{% if active == 'khadisy' %} class="mj-nav-current"{% endif %}><a href="/khadisy/">Хадисы</a></li>
+                <li{% if active == 'stati' %} class="mj-nav-current"{% endif %}><a href="/stati/">Статьи</a></li>
+                <li{% if active == 'pyatnichnye-propovedi' %} class="mj-nav-current"{% endif %}><a href="/pyatnichnye-propovedi/">Проповеди</a></li>
+                <li{% if active == 'ob-avtore' %} class="mj-nav-current"{% endif %}><a href="/ob-avtore/">Об авторе</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="mj-main">
+    {% block main %}{% endblock %}
+</main>
+
+<footer class="mj-ftr">
+    <div class="mj-wrap">
+        <p><strong>islam-love.ru</strong> — просветительский портал об исламе, вероучении и мусульманской практике. Материалы подготовлены на основе Корана, сунны и трудов классических богословов.</p>
+        <p>Разделы: <a href="/islam-iman-ikhsan/">Вероучение</a> · <a href="/namaz/">Намаз</a> · <a href="/uraza/">Ураза</a> · <a href="/hajj/">Хадж</a> · <a href="/khadisy/">Хадисы</a> · <a href="/stati/">Статьи</a> · <a href="/pyatnichnye-propovedi/">Проповеди</a> · <a href="/pritchi/">Притчи</a> · <a href="/imena/">Имена</a> · <a href="/books/">Книги</a></p>
+        <p><a href="/ob-avtore/">Об авторе</a> · <a href="/sitemap.xml">Карта сайта</a></p>
+        <p class="mj-ftr-copy">© {{ year }} islam-love.ru. Материалы носят просветительский характер; для практических вопросов обращайтесь к имаму своей махалли.</p>
+    </div>
+</footer>
+</body>
+</html>

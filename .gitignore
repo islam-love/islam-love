@@ -1,0 +1,6 @@
+waki/
+dist_new/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

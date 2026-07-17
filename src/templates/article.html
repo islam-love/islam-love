@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="mj-title-band">
+    <div class="mj-wrap">
+        {% if section_url and section_url != '/' %}
+        <div class="mj-breadcrumb">
+            <a href="/">Главная</a> / <a href="{{ section_url }}">{{ section_name }}</a>
+        </div>
+        {% endif %}
+        <h1>{{ h1 }}</h1>
+    </div>
+</section>
+<div class="mj-wrap">
+    <div class="mj-layout">
+        <article class="mj-article">
+            {% if hero_image %}
+            <figure class="mj-hero">
+                <img src="/assets/img/{{ hero_image }}" alt="{{ h1 }}" width="800" height="500" loading="lazy">
+            </figure>
+            {% endif %}
+            {% if author and show_author %}
+            <div class="mj-author-badge">
+                <img src="/assets/author.jpg" alt="{{ author.name }} — {{ author.role }}" width="44" height="44" loading="lazy">
+                <p><a href="/ob-avtore/" rel="author"><strong>{{ author.name }}</strong></a> · {{ author.role }}, {{ author.city }}</p>
+            </div>
+            {% endif %}
+            {{ body|safe }}
+        </article>
+        <aside class="mj-side">
+            <div class="mj-side-box">
+                <h3>Разделы</h3>
+                <ul>
+                    <li><a href="/islam-iman-ikhsan/">Вероучение</a></li>
+                    <li><a href="/namaz/">Намаз</a></li>
+                    <li><a href="/uraza/">Ураза (Пост)</a></li>
+                    <li><a href="/hajj/">Хадж</a></li>
+                    <li><a href="/khadisy/">Хадисы</a></li>
+                    <li><a href="/stati/">Статьи</a></li>
+                    <li><a href="/pyatnichnye-propovedi/">Пятничные проповеди</a></li>
+                    <li><a href="/pritchi/">Истории и притчи</a></li>
+                    <li><a href="/imena/">Имена</a></li>
+                    <li><a href="/books/">Книги</a></li>
+                </ul>
+            </div>
+            {% if author %}
+            <div class="mj-side-box">
+                <h3>Автор</h3>
+                <p style="text-align:center; margin-bottom:0.5rem;">
+                    <img src="/assets/author.jpg" alt="{{ author.name }}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--mj-gold); margin:0.25rem auto;">
+                </p>
+                <p style="text-align:center; margin:0 0 0.5rem; font-family:var(--mj-serif); color:var(--mj-green-900);"><strong>{{ author.name }}</strong></p>
+                <p style="text-align:center; margin:0; font-size:0.85rem; color:var(--mj-muted);">{{ author.role }}</p>
+                <p style="text-align:center; margin-top:0.75rem;"><a href="/ob-avtore/" style="color:var(--mj-gold-dark); font-weight:600;">Подробнее →</a></p>
+            </div>
+            {% endif %}
+        </aside>
+    </div>
+</div>
+{% endblock %}
